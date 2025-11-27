@@ -1,0 +1,27 @@
+<section class="container mx-auto">
+  <h2 class="text-3xl font-bold mb-2">Houses</h2>
+  <h3 class="text-xl text-gray-500 mb-2">{{ houses().length }} houses available</h3>
+</section>
+
+<section class="container mx-auto grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2">
+  @for (house of houses(); track house.id) {
+  <div class="card bg-base-100 shadow-sm">
+    <figure>
+      <app-mini-map [lat]="house.lngLat.lat" [lng]="house.lngLat.lng" />
+    </figure>
+    <div class="card-body">
+      <h2 class="card-title">{{ house.name }}</h2>
+      <p>
+        {{ house.description }}
+      </p>
+      <div class="card-actions justify-end">
+        @for (tag of house.tags; track tag) {
+        <div class="badge badge-outline badge-accent">{{ tag }}</div>
+        }
+      </div>
+    </div>
+  </div>
+  }
+</section>
+
+<section class="container mx-auto"></section>

@@ -1,0 +1,30 @@
+<div #map class="h-[60vh] sm:h-[calc(100vh-64px)]" bg-red-400></div>
+
+<section
+  class="h-[40vh] sm:fixed sm:w-[260px] bg-white sm:rounded sm:top-20 sm:left-10 p-5 overflow-y-scroll"
+>
+  <h2 class="text-xl font-bold text-black mb-2">Markers</h2>
+  <div class="flex flex-col gap-2">
+    @for (marker of markers(); track marker.id; let i = $index) {
+    <div
+      class="from-control"
+      (dblclick)="deleteMarker(marker)"
+      (click)="flyToMarker(marker.mapboxmarker._lngLat)"
+    >
+      <label class="label cursor-pointer text-black">
+        <span class="label-text">Marker nº: {{ i + 1 }}</span>
+        <input
+          type="radio"
+          name="radio-12"
+          checked="checked"
+          class="radio"
+          style="color: black"
+          [style.background-color]="marker.mapboxmarker._color"
+        />
+      </label>
+    </div>
+    } @empty {
+    <div class="text-black">There are no markers yet</div>
+    }
+  </div>
+</section>
